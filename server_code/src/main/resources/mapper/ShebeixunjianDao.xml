@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.ShebeixunjianDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.ShebeixunjianEntity" id="shebeixunjianMap">
+        <result property="shebeimingcheng" column="shebeimingcheng"/>
+        <result property="shebeixinghao" column="shebeixinghao"/>
+        <result property="shebeiweizhi" column="shebeiweizhi"/>
+        <result property="shebeileixing" column="shebeileixing"/>
+        <result property="xunjianjieguo" column="xunjianjieguo"/>
+        <result property="anquanyinhuan" column="anquanyinhuan"/>
+        <result property="xunjianshijian" column="xunjianshijian"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.ShebeixunjianView" >
+
+		SELECT  shebeixunjian.* FROM shebeixunjian  shebeixunjian 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.ShebeixunjianView" >
+		SELECT * FROM shebeixunjian  shebeixunjian <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

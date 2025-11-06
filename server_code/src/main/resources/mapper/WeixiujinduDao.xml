@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.WeixiujinduDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.WeixiujinduEntity" id="weixiujinduMap">
+        <result property="baoxiubianhao" column="baoxiubianhao"/>
+        <result property="shebeimingcheng" column="shebeimingcheng"/>
+        <result property="shebeixinghao" column="shebeixinghao"/>
+        <result property="shebeiweizhi" column="shebeiweizhi"/>
+        <result property="shebeileixing" column="shebeileixing"/>
+        <result property="weixiujindu" column="weixiujindu"/>
+        <result property="weixiushifudianhua" column="weixiushifudianhua"/>
+        <result property="weixiushifu" column="weixiushifu"/>
+        <result property="weixiushijian" column="weixiushijian"/>
+        <result property="yezhuzhanghao" column="yezhuzhanghao"/>
+        <result property="yezhuxingming" column="yezhuxingming"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.WeixiujinduView" >
+
+		SELECT  weixiujindu.* FROM weixiujindu  weixiujindu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.WeixiujinduView" >
+		SELECT * FROM weixiujindu  weixiujindu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
